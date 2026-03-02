@@ -2,12 +2,23 @@ import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, ArrowRight, Leaf, Wrench, DollarSign, ChevronDown, ChevronUp, Share2, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Leaf, Wrench, DollarSign, ChevronDown, ChevronUp, Share2, Star, Factory } from "lucide-react";
 import { getWasteById, ReuseProduct } from "@/data/wasteData";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 import Layout from "@/components/layout/Layout";
+
+interface FactoryData {
+  id: number;
+  name: string;
+  distance: string;
+  capacity: string;
+  contact: string;
+  types: string[];
+}
+
 
 const difficultyColor = (d: string) => {
   if (d === "Easy") return "bg-green-100 text-green-800 border-green-200";
@@ -23,6 +34,19 @@ const WasteDetail = () => {
   const { id } = useParams();
   const waste = getWasteById(id || "");
   const [expandedProduct, setExpandedProduct] = useState<string | null>(null);
+
+  const { data: factories = [], isLoading: isLoadingFactories } = useQuery({
+    queryKey: ['factories', id],
+    queryFn: async () => {
+      const response = await fetch(`http://localhost:8000/api/factories/${id}`);
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.json() as Promise<FactoryData[]>;
+    },
+    enabled: !!id,
+  });
+
 
   if (!waste) {
     return (
@@ -97,7 +121,48 @@ const WasteDetail = () => {
                 </Button>
               </CardContent>
             </Card>
+
+            {/* Factories Data */}
+            <Card className="border-none shadow-md mt-6">
+              <CardContent className="p-6">
+                <h3 className="font-semibold mb-3 flex items-center gap-2">
+                  <Factory className="h-5 w-5 text-primary" /> Nearby Processing Factories
+                </h3>
+                {isLoadingFactories ? (
+                  <p className="text-sm text-muted-foreground">Loading factories...</p>
+                ) : factories.length > 0 ? (
+                  <div className="space-y-4">
+                    {factories.map((factory) => (
+                      <div key={factory.id} className="p-3 bg-muted/30 rounded-lg border">
+                        <h4 className="font-medium text-sm">{factory.name}</h4>
+                        <div className="mt-2 space-y-1 text-xs text-muted-foreground">
+                          <div className="flex justify-between">
+                            <span>Distance:</span> <span className="font-medium text-foreground">{factory.distance}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Capacity:</span> <span className="font-medium text-foreground">{factory.capacity}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Contact:</span> <span className="font-medium text-foreground">{factory.contact}</span>
+                          </div>
+                        </div>
+                        <div className="mt-3 flex flex-wrap gap-1">
+                          {factory.types.map(type => (
+                            <Badge key={type} variant="secondary" className="text-[10px] bg-primary/10 text-primary border-none">
+                              {type}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground">No factories found for this waste type.</p>
+                )}
+              </CardContent>
+            </Card>
           </div>
+
 
           {/* Products */}
           <div className="lg:col-span-2">
@@ -171,6 +236,13 @@ const ProductCard = ({ product, expanded, onToggle }: { product: ReuseProduct; e
           {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           {expanded ? "Hide Details" : "View Process & Equipment"}
         </Button>
+
+        <Link to={`/factories/${encodeURIComponent(product.name)}`}>
+          <Button variant="ghost" size="sm" className="mt-3 ml-2 gap-1 text-primary hover:text-primary/80 hover:bg-primary/10">
+            <Factory className="h-4 w-4" /> factories list
+          </Button>
+        </Link>
+
 
         <AnimatePresence>
           {expanded && (
