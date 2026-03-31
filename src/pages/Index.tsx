@@ -26,22 +26,21 @@ const Index = () => {
         <div className="container relative mx-auto text-center">
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={0}>
             <Badge className="mb-6 bg-accent text-accent-foreground border-none text-sm px-4 py-1">
-              🌾 Community-Driven Platform
+              🌾 AI-Powered Recommendation Engine
             </Badge>
           </motion.div>
           <motion.h1
             initial="hidden" animate="visible" variants={fadeUp} custom={1}
             className="mx-auto max-w-4xl text-4xl font-extrabold leading-tight text-primary-foreground md:text-6xl"
           >
-            Turn Agricultural Waste Into{" "}
-            <span className="text-accent">Valuable Resources</span>
+            Discover Optimal Reuse Options for{" "}
+            <span className="text-accent">Agri-Waste</span>
           </motion.h1>
           <motion.p
             initial="hidden" animate="visible" variants={fadeUp} custom={2}
             className="mx-auto mt-6 max-w-2xl text-lg text-primary-foreground/80"
           >
-            Discover what you can make from rice husks, coconut coir, sugarcane bagasse, and 15+ more agricultural residues.
-            Browse real products with step-by-step processes.
+            Leverage Machine Learning and a structured knowledge base to find the most profitable and sustainable use-cases for agricultural waste based on material properties and geography.
           </motion.p>
           <motion.div
             initial="hidden" animate="visible" variants={fadeUp} custom={3}

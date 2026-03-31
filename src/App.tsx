@@ -8,6 +8,7 @@ import Browse from "./pages/Browse";
 import WasteDetail from "./pages/WasteDetail";
 import Factories from "./pages/Factories";
 import About from "./pages/About";
+import Analyze from "./pages/Analyze";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/browse" element={<Browse />} />
           <Route path="/waste/:id" element={<WasteDetail />} />
           <Route path="/factories/:productName" element={<Factories />} />
+          <Route path="/analyze" element={<Analyze />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

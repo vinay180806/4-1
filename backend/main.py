@@ -1,7 +1,13 @@
-from fastapi import FastAPI
+import io
+from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+import google.generativeai as genai
+from PIL import Image
 
 app = FastAPI()
+
+genai.configure(api_key="ASK RAHUL FOR API KEY")
+model = genai.GenerativeModel("gemini-1.5-flash")
 
 # Allow CORS for frontend
 app.add_middleware(
@@ -1983,3 +1989,33 @@ FACTORIES = {
 @app.get("/api/factories/{waste_type}")
 def get_factories(waste_type: str):
     return FACTORIES.get(waste_type, [])
+
+@app.post("/analyze-bio-waste")
+async def analyze_image(image: UploadFile = File(...)):
+    try:
+        if not image:
+            raise HTTPException(status_code=400, detail="No image uploaded")
+
+        image_bytes = await image.read()
+        img = Image.open(io.BytesIO(image_bytes))
+
+        prompt = """
+        Analyze this image and:
+        1. Identify the type of bio-waste present
+        2. Classify it (organic, agricultural, food waste, etc.)
+        3. Explain all possible uses:
+            - Composting
+            - Biogas production
+            - Recycling or reuse
+        4. Provide a detailed explanation of each use
+        5. Mention environmental benefits
+        """
+
+        response = model.generate_content([prompt, img])
+
+        return {
+            "analysis": response.text
+        }
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

@@ -12,6 +12,7 @@ const Navbar = () => {
   const links = [
     { to: "/", label: "Home" },
     { to: "/browse", label: "Browse Waste" },
+    { to: "/analyze", label: "Analyze Image" },
     { to: "/about", label: "About" },
   ];
 
@@ -25,7 +26,7 @@ const Navbar = () => {
             <Leaf className="h-5 w-5 text-primary-foreground" />
           </div>
           <span className="text-xl font-bold tracking-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-            AgriWaste Hub
+            Waste2Worth
           </span>
         </Link>
 

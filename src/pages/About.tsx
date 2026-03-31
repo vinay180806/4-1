@@ -6,10 +6,11 @@ const About = () => (
   <Layout>
     <section className="bg-primary/5 py-12 px-4">
       <div className="container mx-auto max-w-3xl text-center">
-        <h1 className="text-3xl font-bold mb-4">About AgriWaste Hub</h1>
+        <h1 className="text-3xl font-bold mb-4">About Waste2Worth</h1>
         <p className="text-muted-foreground leading-relaxed">
-          Every year, billions of tons of agricultural waste are burned or discarded, polluting the air and wasting valuable resources.
-          AgriWaste Hub is a community-driven platform that connects waste producers with sustainable reuse opportunities.
+          Agricultural waste presents both a challenge and an opportunity for sustainable development.
+          Waste2Worth is an AI-powered Agri-Waste Use-Case Recommendation Engine that leverages Machine Learning
+          and a structured knowledge base to recommend the most profitable or sustainable reuse options for a given waste type.
         </p>
       </div>
     </section>
@@ -17,10 +18,10 @@ const About = () => (
     <section className="py-12 px-4">
       <div className="container mx-auto max-w-4xl grid gap-6 md:grid-cols-2">
         {[
-          { icon: Leaf, title: "Sustainability First", desc: "We catalog agricultural residues and their reuse potential, helping reduce open burning and landfill waste." },
-          { icon: Recycle, title: "Circular Economy", desc: "From rice husk cement to banana fiber textiles — every waste has hidden value waiting to be unlocked." },
-          { icon: Users, title: "Community Driven", desc: "Farmers, entrepreneurs, and researchers contribute waste data and innovative reuse ideas." },
-          { icon: Globe, title: "Open Access", desc: "All data is freely accessible. Our mission is to spread knowledge about agricultural waste reuse worldwide." },
+          { icon: Leaf, title: "AI-Powered Recommendations", desc: "We leverage Machine Learning (ML) classifiers and contextual filters to map specific agri-waste to optimal use-cases." },
+          { icon: Recycle, title: "Circular Economy", desc: "From composting to biofuel production and biochar — transforming agricultural waste into valuable resources." },
+          { icon: Users, title: "Smart Farming", desc: "Enhancing decision-making for farmers, industries, and local bodies through a user-friendly interface." },
+          { icon: Globe, title: "Knowledge-Based System", desc: "Continuously refines its recommendations using real-world datasets and user feedback loops." },
         ].map((item) => (
           <Card key={item.title} className="border-none shadow-md">
             <CardContent className="p-6">

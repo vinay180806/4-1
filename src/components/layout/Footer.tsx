@@ -11,11 +11,11 @@ const Footer = () => (
               <Leaf className="h-4 w-4 text-primary-foreground" />
             </div>
             <span className="text-lg font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
-              AgriWaste Hub
+              Waste2Worth
             </span>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Connecting agricultural waste with sustainable reuse opportunities. Turning residues into resources.
+            An AI-Powered Agri-Waste Use-Case Recommendation Engine. Turning agricultural waste into valuable resources.
           </p>
         </div>
         <div>
@@ -28,12 +28,12 @@ const Footer = () => (
         <div>
           <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Mission</h4>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Every year, billions of tons of agricultural waste are burned or dumped. We believe every residue has potential — as fuel, fiber, feed, or fertilizer.
+            Supporting circular economy practices and reducing environmental impact by recommending the most profitable or sustainable reuse options for a given waste type.
           </p>
         </div>
       </div>
       <div className="mt-8 border-t pt-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} AgriWaste Hub. Built for a sustainable future.
+        © {new Date().getFullYear()} Waste2Worth. Built for a sustainable future.
       </div>
     </div>
   </footer>
